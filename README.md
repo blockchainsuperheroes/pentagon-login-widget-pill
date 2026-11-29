@@ -1,5 +1,9 @@
 # Pentagon Login Widget
 
+> ## 👉 Start here: [Connect to Pentagon](https://blockchainsuperheroes.github.io/pg-identity-docs/connect.html)
+>
+> The one guide for every site: the pill as the only sign-in and wallet connect (PGAI first, then the person's own wallets, never a second connect), one-click email / Telegram sign-up back to the same page, sharing and referrals, and the mistakes already fixed. Send that page to any team or agent building a Pentagon site; this repo holds the component and its reference docs.
+
 Reference implementation for integrating Pentagon Games authentication into your app.
 
 > # ⬠ THE STANDARD: [Pentagon Games Identity Standard — the login pill](PENTAGON-LOGIN-STANDARD.md)
