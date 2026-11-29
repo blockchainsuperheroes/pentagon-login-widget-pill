@@ -1,5 +1,7 @@
 # Pentagon Games Identity Standard — the login pill
 
+> **Practical guide:** [Connect to Pentagon](https://blockchainsuperheroes.github.io/pg-identity-docs/connect.html) (setup, wallet connect, one-click sign-up, referrals, solved mistakes). Use a pinned, numbered build with `data-mode="one-button"` on the `<script>` tag, as shown there.
+
 **Status: required for every Pentagon front-end.** This supersedes every
 hand-rolled login form, every "sign in with wallet" button, and the older
 guidance in this repo and in `pg-identity-docs` that told you to build your own
@@ -124,8 +126,9 @@ account regardless.
 message and identity returns the account that owns that address. If no account
 exists, the pill offers to create one and connect it. This **is** the old "sign
 in with wallet", with one fewer click — the user connects, and sign-in follows.
-In the pill this is **one button**: a signed-out visitor sees only *Connect
-wallet* and *Log in with Pentagon*. Connect connects, then asks the wallet to
+In the pill this is **one button**: a signed-out visitor sees their wallets
+(PGAI first, then any other installed wallet), an email field, *Continue with
+Telegram* and *Log in with Pentagon* (pill 1.1.12+). Connect connects, then asks the wallet to
 sign Pentagon's login message; if an account owns the wallet they are logged
 in, and if they decline they simply stay connected. There is no separate
 "connect & sign in" button to choose between.
@@ -134,6 +137,43 @@ There is deliberately **no address→account lookup**. The signature is what
 proves control, so you can only learn a wallet has a Pentagon account if you
 own that wallet. An open lookup would let anyone link wallets to Pentagon
 membership.
+
+### Wallet sign-in on every site: legacy EOA and PGAI (minimal)
+
+Every site in the stack does this. It is the gunnies.io pattern.
+
+1. **Pill for login.** One Connect control. If the site has its own wallet
+   modal (RainbowKit, wagmi), attach it to the pill instead of showing a
+   second Connect: `PCConnector.attach(null, null, { connect })`. See
+   pentagon-games-website `docs/CONNECTOR.md`, "Attach, don't duplicate".
+2. **Connect = sign in.** After a wallet connects, the pill asks for one free
+   signature (`Logging into Pentagon Games,<unix seconds>`). Identity matches
+   the address against **both** `penai_address` and `mm_address`. A match
+   logs the member in, so wallet and account are connected in one step.
+3. **Both kinds of wallet sign in the same way:**
+   - **Legacy member with a linked MetaMask/Rabby** (`mm_address`): signs in
+     as today. Most members are this kind: about 543,000 linked wallets
+     against about 250 PGAI wallets (Nov 2026). Keep it working.
+   - **Member with a PGAI wallet** (`penai_address`): the PGAI app/extension
+     signs the login message too.
+
+   **What each wallet can pay with is different:** PGAI is Pentagon Chain 3344
+   only ($PC and Points). Anything paid on Ethereum (ETH, USDC, Ethereum $PC,
+   e.g. bridge top-ups) comes from a normal EOA such as MetaMask or Rabby.
+   Never route a PGAI wallet to an Ethereum payment. (A member who imported
+   their PGAI phrase into MetaMask has a normal EOA there; it also signs them
+   in.)
+4. **Wallet linked to no account:** it stays a plain connected wallet. No
+   sign-in, no Points features. The pill offers email, Telegram and *Log in
+   with Pentagon* beside it.
+5. **Anything that moves value to "the member's account"** (top-ups, bridge
+   deposits, rewards): show which account will receive it (masked username +
+   address) before the member confirms. Both `penai_address` and a linked
+   `mm_address` belong to exactly one account (shared links were removed on
+   2026-11-15).
+6. **New members:** offer *Create your PGAI wallet*
+   (`t.me/PentaPetsBot/pal`), never *Link MetaMask*. External wallets are kept
+   for backward compatibility only.
 
 ---
 
