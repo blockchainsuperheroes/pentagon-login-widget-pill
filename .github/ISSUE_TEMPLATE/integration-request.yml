@@ -38,6 +38,8 @@ body:
         - label: Top-up button
         - label: The player's wallet for our own on-chain actions
         - label: Sign-in inside a Telegram Mini App
+        - label: Invite counts and account-quality signals for our players (server lookup)
+        - label: Physical rewards shipped by Pentagon (cards, packs, merchandise)
         - label: Spending Points from our game (needs a separate agreement)
   - type: textarea
     id: server
@@ -58,5 +60,6 @@ body:
         - label: Our server checks every token with /sso/validate and compares client_id and address
         - label: The page never writes or deletes the pill's tokens
         - label: Points are shown as "Points", no rate, no $PC label; our own currency has its own name
+        - label: Our in-game currency has its own name and icon; rewards are not paid for sign-ups alone
         - label: The final list of addresses and return pages is above
         - label: The site is reachable for testing

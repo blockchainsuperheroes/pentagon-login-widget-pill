@@ -176,7 +176,50 @@ site addresses; that is part of your approval.
 Details and the code for reusing the pill's wallet:
 [Connect to Pentagon](https://blockchainsuperheroes.github.io/pg-identity-docs/connect.html).
 
-## 7. Ready for approval (step 4)
+## 7. Your game's currency, rewards and referrals
+
+**Your in-game currency is yours, and it is welcome.** A score or coin that
+players earn by playing is good for engagement. Three rules:
+
+- Give it its own name and icon. It must not be called `$PC`, `PC` or
+  "Points", and must not use their marks. `$PC` is a real coin and "Points"
+  is a real paid balance; a counter that looks like either misleads players.
+- It has no rate to `$PC` or Points and cannot be exchanged for them.
+- It lives in your game. Pentagon does not hold or guarantee it.
+
+**What it can be redeemed for.** Physical rewards, by agreement with us:
+co-branded cards, trading card packs, wearables and other merchandise. Pentagon
+ships them to the member's saved delivery address, or hands them over at an
+event. Your site never collects a postal address; the member enters it once in
+their Pentagon account.
+
+**What we want rewarded: real people bringing real people.** Build the reward
+ladder around referrals and the quality of the network, more than around time
+spent clicking:
+
+- Reward a member for the people they bring in, and reward the people in that
+  network too.
+- Count quality, not size. A large following can be bots. An invited account
+  should count only when it is a real, active person: confirmed email or
+  Telegram, real play in your game, and ideally a membership rank.
+- Never pay a reward for a sign-up alone. Sign-ups are free to fake.
+- Cap what one member can earn from invites, and treat many new accounts from
+  one source in a short time as one.
+
+**How referrals work technically.**
+
+- A Pentagon member shares a link to your site ending in `?ref=<their code>`.
+  The pill remembers the code and attaches it when the visitor creates their
+  account. You build nothing for this; just do not strip `?ref=` from your
+  URLs or redirects.
+- The referrer is recorded once, at account creation, and never changes.
+- Reading invite counts and quality signals (confirmed contact, membership
+  rank, linked social accounts) for your players is a server-to-server lookup
+  that we enable per partner, limited to your server's IP addresses. Tick it
+  in your request. You get counts and yes/no signals keyed by `user_id`, never
+  other people's emails or names.
+
+## 8. Ready for approval (step 4)
 
 Tick these in your request, then write **"Ready for approval"**:
 
@@ -188,6 +231,7 @@ Tick these in your request, then write **"Ready for approval"**:
 - [ ] The page never writes or deletes the pill's tokens.
 - [ ] Points are shown as "Points", with no rate and no `$PC` label; your own
       currency has its own name.
+- [ ] Rewards are not paid for sign-ups alone; invites count only for real, active accounts.
 - [ ] The final list of addresses and return pages is in the request.
 - [ ] The site is reachable for us to test (give a test login if it is
       private, by direct message, not in the request).
@@ -196,7 +240,7 @@ What we then do: register each address for sign-in, allow it to call the
 account service and the chain RPC, test one sign-in on your site, and confirm
 in the request. Changing or adding an address later is a new approval.
 
-## 8. More detail
+## 9. More detail
 
 - [Connect to Pentagon](https://blockchainsuperheroes.github.io/pg-identity-docs/connect.html):
   the full sign-in and wallet guide with diagrams.
