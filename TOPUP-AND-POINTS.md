@@ -19,8 +19,7 @@ a client id).
   inside Pentagon apps. They are **in-ecosystem only**: no cash value, not
   withdrawable, not bridgeable, not transferable between accounts.
 - They are **not** the `$PC` token and not the chain's gas, even though they are
-  recorded on Pentagon Chain. Where a conversion has to be shown, the unit is
-  1 PC = 1,000 Points.
+  recorded on Pentagon Chain. Never state a rate between Points and `$PC`.
 - Each account's Points sit in that account's own wallet (`aa_wallet_address`).
   You never send funds to it yourself; top-up does.
 
