@@ -1,0 +1,65 @@
+name: Integration request
+description: Ask for a client id, then tell us when you are ready for approval.
+title: "Integration: <your project>"
+labels: ["integration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This request is public. Do not paste passwords, keys or tokens.
+        We reply here with your client id. When your build is done, tick the checklist at the bottom and comment "Ready for approval".
+  - type: input
+    id: project
+    attributes: { label: Project and team, placeholder: "Solar Harbor, by Example Studio" }
+    validations: { required: true }
+  - type: input
+    id: builds_on
+    attributes: { label: Which Pentagon product do you build on?, placeholder: "Hexagon City map, or none" }
+  - type: textarea
+    id: origins
+    attributes:
+      label: Exact site addresses (one per line, https only, include staging)
+      placeholder: |
+        https://play.example.com
+        https://staging.example.com
+    validations: { required: true }
+  - type: textarea
+    id: return_pages
+    attributes:
+      label: Pages a player returns to after an email sign-in link (if not "/")
+      placeholder: "/play"
+  - type: checkboxes
+    id: needs
+    attributes:
+      label: What you need
+      options:
+        - label: Sign-in and sign-up
+        - label: Show the player's Points
+        - label: Top-up button
+        - label: The player's wallet for our own on-chain actions
+        - label: Sign-in inside a Telegram Mini App
+        - label: Invite counts and account-quality signals for our players (server lookup)
+        - label: Physical rewards shipped by Pentagon (cards, packs, merchandise)
+        - label: Spending Points from our game (needs a separate agreement)
+  - type: textarea
+    id: server
+    attributes:
+      label: Will your server call Pentagon? From which fixed IP addresses?
+  - type: input
+    id: contact
+    attributes: { label: Contact (Telegram or email) and target date }
+    validations: { required: true }
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Readiness checklist (tick when done, then comment "Ready for approval")
+      options:
+        - label: The pill is the only sign-in and wallet control on every page
+        - label: No password field anywhere on the site
+        - label: Players are stored by user_id
+        - label: Our server checks every token with /sso/validate and compares client_id and address
+        - label: The page never writes or deletes the pill's tokens
+        - label: Points are shown as "Points", no rate, no $PC label; our own currency has its own name
+        - label: Our in-game currency has its own name and icon; rewards are not paid for sign-ups alone
+        - label: The final list of addresses and return pages is above
+        - label: The site is reachable for testing
