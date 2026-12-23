@@ -62,8 +62,8 @@ header. Use the pinned version exactly as written, with the integrity value.
 
 ```html
 <div data-pc-connector></div>
-<script src="https://pentagon.games/connector/pc-connector-1.1.20.js"
-        integrity="sha384-s1v6ZTsxfAn9J3d6LoNzwxFOOUPTpwweLQlZZp4lUXqqk1fDTaZLQerk97mDEKcE"
+<script src="https://pentagon.games/connector/pc-connector-1.1.21.js"
+        integrity="sha384-JXUtiMobemGh0GW0HFhJMdjb+Qcqces+W385t5NEmVuMWDWOcSJURZ8LpA29jzPH"
         crossorigin="anonymous"
         data-client-id="YOUR_CLIENT_ID"
         data-mode="one-button"
